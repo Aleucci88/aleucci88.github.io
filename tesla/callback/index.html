@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Clima Solare · collegamento Tesla</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b100e; color: #e9f1ec; margin: 0; padding: 32px 20px; }
+  main { max-width: 520px; margin: auto; }
+  code { display: block; word-break: break-all; background: #141b18; border: 1px solid #25302b; border-radius: 12px; padding: 14px; margin: 14px 0; }
+  button { font: inherit; background: #3ddc84; color: #06210f; border: 0; border-radius: 12px; padding: 10px 18px; font-weight: 600; }
+  .err { color: #ff6b6b; }
+  p { color: #8b9a92; line-height: 1.45; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Collegamento Tesla</h1>
+  <div id="out"></div>
+  <p>Questa pagina non invia nulla a nessuno: mostra solo il codice che Tesla ha messo nell'indirizzo.
+     Il codice scade dopo pochi minuti e vale una volta sola.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search), out = document.getElementById("out");
+  const code = q.get("code"), err = q.get("error");
+  if (code) {
+    out.innerHTML = '<p>Copia questo codice e incollalo nella dashboard Clima Solare (Impostazioni → Tesla):</p><code id="c"></code><button id="b">Copia</button>';
+    document.getElementById("c").textContent = code;
+    document.getElementById("b").onclick = () => navigator.clipboard.writeText(code).then(() => (document.getElementById("b").textContent = "Copiato ✓"));
+  } else {
+    out.innerHTML = '<p class="err"></p>';
+    out.firstChild.textContent = err ? "Tesla ha risposto: " + err + " " + (q.get("error_description") || "") : "Nessun codice: apri questa pagina dal login Tesla.";
+  }
+  history.replaceState(null, "", location.pathname); // il codice non resta nella cronologia
+</script>
+</body>
+</html>
